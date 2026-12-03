@@ -4,4 +4,4 @@ WORKDIR /app
 
 COPY . ./
 
-CMD ["python", "contactManager.py"]
+CMD ["python", "app.py"]
