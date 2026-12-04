@@ -2,6 +2,8 @@ import csv
 import sys
 
 def load_contacts(file_path, delimiter="\t"):
+    """Load contacts from a delimited CSVfile"""
+
     try:
         with open(file_path) as csv_data:
             return list(csv.DictReader(csv_data, delimiter=delimiter))
@@ -14,6 +16,7 @@ def load_contacts(file_path, delimiter="\t"):
 
 
 def search_users(contacts, field, search_value):
+    """Return a list of matching records """
     matches = []
     clean_query = search_value.strip().lower()
 
@@ -28,11 +31,13 @@ def search_users(contacts, field, search_value):
 
 
 def display_contacts(contacts):
+    """Print formatted contacts records"""
     for user in contacts:
         print(f"{user['first_name']}, {user['last_name']}, {user['email']}")
 
 
 def get_menu_choice():
+    """Prompt the user to select an option"""
     prompt = (
         "\n1. Search by first name\n"
         "\n2. Search by last name\n"
