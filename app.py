@@ -59,7 +59,7 @@ def main():
     file_path = "data3_test.csv"
     contacts = load_contacts(file_path)
     if contacts is None:
-        sys.ext(1)
+        sys.exit(1)
 
     search_again = input("Do you want to search for a user?\n1. Yes\n2. No> ")
 
